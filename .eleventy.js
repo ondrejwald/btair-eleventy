@@ -25,7 +25,6 @@ eleventyConfig.addCollection("eventsPast", collection =>
         .filter(e => e.data.status === "Past")
         .sort((a, b) => new Date(b.data.date) - new Date(a.data.date))
 );
-    );
     eleventyConfig.addCollection("research", collection =>
         collection.getFilteredByGlob("src/content/research/*.md")
                   .sort((a, b) => (a.data.order || 999) - (b.data.order || 999))
