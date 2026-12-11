@@ -14,6 +14,22 @@
 
     <!-- Mobile hamburger menu + minor doplňky — inline so nothing has to be copied to style.css -->
     <style>
+    /* Past events — vizuálně tlumené, oddělené větším odstupem */
+.events__subhead--past {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    color: #666;
+    font-size: 0.95em;
+}
+.events--past .event-card {
+    opacity: 0.88;
+    background: #F2F2F0;    /* místo modré použít šedou pro past */
+}
+.events--past .event-card:hover {
+    opacity: 1;
+    transform: translateY(-3px);
+}
     .event-card__poster-inside {
     margin: 10px 0 14px;
     background: #FFF;

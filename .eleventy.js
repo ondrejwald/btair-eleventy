@@ -9,15 +9,22 @@ module.exports = function(eleventyConfig) {
         collection.getFilteredByGlob("src/content/pilots/*.md")
                   .sort((a, b) => (a.data.order || 999) - (b.data.order || 999))
     );
-    eleventyConfig.addCollection("events", collection =>
-        collection.getFilteredByGlob("src/content/events/*.md")
-                  .sort((a, b) => {
-    const aOC = a.data.category === "open-call";
-    const bOC = b.data.category === "open-call";
-    if (aOC && !bOC) return -1;
-    if (bOC && !aOC) return 1;
-    return new Date(a.data.date) - new Date(b.data.date);
-})
+    eleventyConfig.addCollection("eventsUpcoming", collection =>
+    collection.getFilteredByGlob("src/content/events/*.md")
+        .filter(e => e.data.status !== "Past")
+        .sort((a, b) => {
+            const aOC = a.data.category === "open-call";
+            const bOC = b.data.category === "open-call";
+            if (aOC && !bOC) return -1;
+            if (bOC && !aOC) return 1;
+            return new Date(a.data.date) - new Date(b.data.date);
+        })
+);
+eleventyConfig.addCollection("eventsPast", collection =>
+    collection.getFilteredByGlob("src/content/events/*.md")
+        .filter(e => e.data.status === "Past")
+        .sort((a, b) => new Date(b.data.date) - new Date(a.data.date))
+);
     );
     eleventyConfig.addCollection("research", collection =>
         collection.getFilteredByGlob("src/content/research/*.md")

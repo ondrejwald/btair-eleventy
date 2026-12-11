@@ -205,41 +205,76 @@ layout: base.njk
         <h2 class="section__title">{{ sections.eventsIntro.title }} <span class="section__sub">· {{ sections.eventsIntro.subtitle }}</span></h2>
         <p class="section__lede">{{ sections.eventsIntro.body }}</p>
 
-        {% if collections.events.length %}
-        <h3 class="events__subhead">Latest news &amp; upcoming events</h3>
-        <ul class="events events--stacked">
-            {%- for event in collections.events %}
-            <li class="event-card event-card--{{ event.data.status | lower }}{% if event.data.category == 'open-call' %} event-card--open-call{% endif %}" id="event-{{ event.fileSlug }}">
-    {% if event.data.category == 'open-call' %}
-    <span class="event-card__tag">Open call</span>
-    {% endif %}
-    {% if event.data.image %}
-                <figure class="event-card__poster{% if event.data.imageIsLogo %} event-card__poster--logo{% endif %}">
-                    <img src="{{ event.data.image | url }}" alt="{{ event.data.title }}" loading="lazy">
+        {% if collections.eventsUpcoming.length %}
+<h3 class="events__subhead">Latest news &amp; upcoming events</h3>
+<ul class="events events--stacked">
+    {%- for event in collections.eventsUpcoming %}
+    <li class="event-card event-card--{{ event.data.status | lower }}{% if event.data.category == 'open-call' %} event-card--open-call{% endif %}" id="event-{{ event.fileSlug }}">
+        {% if event.data.category == 'open-call' %}
+        <span class="event-card__tag">Open call</span>
+        {% endif %}
+        {% if event.data.image %}
+        <figure class="event-card__poster{% if event.data.imageIsLogo %} event-card__poster--logo{% endif %}">
+            <img src="{{ event.data.image | url }}" alt="{{ event.data.title }}" loading="lazy">
+        </figure>
+        {% endif %}
+        <div class="event-card__body">
+            <span class="event-card__date">
+                {{ event.data.date | formatDate }}{% if event.data.timeLabel %} · {{ event.data.timeLabel }}{% endif %}{% if event.data.city %} · {{ event.data.city }}{% endif %}
+            </span>
+            <h4 class="event-card__title">{{ event.data.title }}</h4>
+            {% if event.data.organiser %}<p class="event-card__org">Organised by {{ event.data.organiser }}{% if event.data.venue %} · {{ event.data.venue }}{% endif %}</p>{% endif %}
+            <details class="event-card__details">
+                <summary>Read more</summary>
+                {% if event.data.poster %}
+                <figure class="event-card__poster-inside">
+                    <img src="{{ event.data.poster | url }}" alt="{{ event.data.title }} — poster" loading="lazy">
                 </figure>
                 {% endif %}
-                <div class="event-card__body">
-                    <span class="event-card__date">
-                        {{ event.data.date | formatDate }}{% if event.data.timeLabel %} · {{ event.data.timeLabel }}{% endif %}{% if event.data.city %} · {{ event.data.city }}{% endif %}
-                    </span>
-                    <h4 class="event-card__title">{{ event.data.title }}</h4>
-                    {% if event.data.organiser %}<p class="event-card__org">Organised by {{ event.data.organiser }}{% if event.data.venue %} · {{ event.data.venue }}{% endif %}</p>{% endif %}
+                <div class="event-card__desc">{{ event.templateContent | safe }}</div>
+                {% if event.data.link and event.data.link != "#" %}
+                <a class="event-card__cta" href="{{ event.data.link }}" target="_blank" rel="noopener">{{ event.data.linkLabel }} →</a>
+                {% endif %}
+            </details>
+        </div>
+    </li>
+    {%- endfor %}
+</ul>
+{% endif %}
 
-                    <details class="event-card__details">
-                        <summary>Read more</summary>
-                        <div class="event-card__desc">{{ event.templateContent | safe }}</div>
-                        {% if event.data.link and event.data.link != "#" %}
-                        <a class="event-card__cta" href="{{ event.data.link }}" target="_blank" rel="noopener">{{ event.data.linkLabel }} →</a>
-                        {% endif %}
-                    </details>
-                </div>
-            </li>
-            {%- endfor %}
-        </ul>
-        {% else %}
-        <p class="empty-state">Events will appear here as they are confirmed.</p>
+{% if collections.eventsPast.length %}
+<h3 class="events__subhead events__subhead--past">Past events &amp; news</h3>
+<ul class="events events--stacked events--past">
+    {%- for event in collections.eventsPast %}
+    <li class="event-card event-card--past" id="event-{{ event.fileSlug }}">
+        {% if event.data.image %}
+        <figure class="event-card__poster">
+            <img src="{{ event.data.image | url }}" alt="{{ event.data.title }}" loading="lazy">
+        </figure>
         {% endif %}
-    </section>
+        <div class="event-card__body">
+            <span class="event-card__date">
+                {{ event.data.date | formatDate }}{% if event.data.city %} · {{ event.data.city }}{% endif %}
+            </span>
+            <h4 class="event-card__title">{{ event.data.title }}</h4>
+            {% if event.data.organiser %}<p class="event-card__org">Organised by {{ event.data.organiser }}</p>{% endif %}
+            <details class="event-card__details">
+                <summary>Read more</summary>
+                {% if event.data.poster %}
+                <figure class="event-card__poster-inside">
+                    <img src="{{ event.data.poster | url }}" alt="{{ event.data.title }} — poster" loading="lazy">
+                </figure>
+                {% endif %}
+                <div class="event-card__desc">{{ event.templateContent | safe }}</div>
+                {% if event.data.link and event.data.link != "#" %}
+                <a class="event-card__cta" href="{{ event.data.link }}" target="_blank" rel="noopener">{{ event.data.linkLabel }} →</a>
+                {% endif %}
+            </details>
+        </div>
+    </li>
+    {%- endfor %}
+</ul>
+{% endif %}
 
     <!-- ===== 6. CONTACTS ===== -->
     <section class="section" id="contacts">
